@@ -4,8 +4,8 @@ set -e
 # shellcheck source=/dev/null
 source /etc/lsb-release
 if ! command -v curl >/dev/null 2>&1; then
-    apt-get update
-    apt-get install -y curl
+    apt update
+    apt install -y curl
 fi
 
 # Download the STOL APT public key from the shared actions repository.
