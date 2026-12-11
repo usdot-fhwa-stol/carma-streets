@@ -3,8 +3,18 @@ set -e
 # Get ubuntu distribution code name. All STOL APT debian packages are pushed to S3 bucket based on distribution codename.
 # shellcheck source=/dev/null
 source /etc/lsb-release
+if ! command -v curl >/dev/null 2>&1; then
+    apt update
+    apt install -y curl
+fi
+
+# Download the STOL APT public key from the shared actions repository.
+curl -fsSL https://raw.githubusercontent.com/usdot-fhwa-stol/actions/main/add-stol-apt-repository/stol-apt-repository.gpg \
+    -o /usr/share/keyrings/stol-apt-repository.gpg
+chmod a+r /usr/share/keyrings/stol-apt-repository.gpg
+
 # add the STOL APT repository
-echo "deb [trusted=yes] http://s3.amazonaws.com/stol-apt-repository ${DISTRIB_CODENAME} main" > /etc/apt/sources.list.d/stol-apt-repository.list
+echo "deb [signed-by=/usr/share/keyrings/stol-apt-repository.gpg] https://s3.amazonaws.com/stol-apt-repository ${DISTRIB_CODENAME} main" > /etc/apt/sources.list.d/stol-apt-repository.list
 apt update
 DEPENDENCIES=(
     libboost-all-dev 

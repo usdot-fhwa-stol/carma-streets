@@ -49,7 +49,7 @@ jobs:
         SONAR_DIR=/opt/sonarqube
         mkdir $SONAR_DIR
         curl -o $SONAR_DIR/sonar-scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${SONAR_SCANNER_VERSION}-linux.zip
-        curl -o $SONAR_DIR/build-wrapper.zip https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip
+        curl -fsSL -o $SONAR_DIR/build-wrapper.zip https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip
         curl -sL https://deb.nodesource.com/setup_16.x | bash -
         apt-get install -y nodejs unzip
         # Set the JAVA_HOME to a compatible version of Java, e.g., Java 17
